@@ -1,0 +1,18 @@
+[
+    {
+        "url": "https://example.com",
+        "status": "Success",
+        "title": "Example Domain",
+        "links_count": 0,
+        "paragraphs_count": 1,
+        "time_taken_sec": 0.37
+    },
+    {
+        "url": "https://httpbin.org/html",
+        "status": "Success",
+        "title": "No Title",
+        "links_count": 0,
+        "paragraphs_count": 1,
+        "time_taken_sec": 1.12
+    }
+]

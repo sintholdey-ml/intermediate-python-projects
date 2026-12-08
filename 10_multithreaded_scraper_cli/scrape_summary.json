@@ -1,0 +1,42 @@
+[
+    {
+        "url": "https://www.python.org/",
+        "status": "Success",
+        "title": "Welcome to Python.org",
+        "links_count": 216,
+        "paragraphs_count": 23,
+        "time_taken_sec": 0.47
+    },
+    {
+        "url": "http://quotes.toscrape.com/page/3/",
+        "status": "Success",
+        "title": "Quotes to Scrape",
+        "links_count": 40,
+        "paragraphs_count": 3,
+        "time_taken_sec": 0.67
+    },
+    {
+        "url": "http://quotes.toscrape.com/page/1/",
+        "status": "Success",
+        "title": "Quotes to Scrape",
+        "links_count": 55,
+        "paragraphs_count": 3,
+        "time_taken_sec": 0.7
+    },
+    {
+        "url": "http://quotes.toscrape.com/page/2/",
+        "status": "Success",
+        "title": "Quotes to Scrape",
+        "links_count": 64,
+        "paragraphs_count": 3,
+        "time_taken_sec": 0.92
+    },
+    {
+        "url": "http://books.toscrape.com/",
+        "status": "Success",
+        "title": "All products | Books to Scrape - Sandbox",
+        "links_count": 94,
+        "paragraphs_count": 60,
+        "time_taken_sec": 1.19
+    }
+]
