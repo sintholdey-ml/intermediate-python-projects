@@ -64,22 +64,22 @@ def fetch_user_profile(username, token=None, allow_demo=True):
     try:
         response = requests.get(url, headers=get_headers(token), timeout=15)
         if response.status_code == 404:
-            print(f"❌ Error: GitHub user '{username}' not found.")
+            print(f" Error: GitHub user '{username}' not found.")
             sys.exit(1)
         if response.status_code == 403:
             reset_ts = response.headers.get("X-RateLimit-Reset")
-            print("⚠️ GitHub API rate limit exceeded (403).")
+            print(" GitHub API rate limit exceeded (403).")
             if reset_ts:
                 print(f"   RateLimit-Reset timestamp: {reset_ts}")
             print("   Tip: Pass a token via '--token <PAT>' or set 'GITHUB_TOKEN' in environment.")
             if allow_demo and username.lower() in DEMO_DATA:
-                print("   ℹ️ Switching to built-in demo dataset for testing...")
+                print("    Switching to built-in demo dataset for testing...")
                 return DEMO_DATA[username.lower()]["profile"], True
             sys.exit(1)
         response.raise_for_status()
         return response.json(), False
     except requests.RequestException as e:
-        print(f"❌ Connection Error: {e}")
+        print(f" Connection Error: {e}")
         sys.exit(1)
 
 def fetch_user_repos(username, token=None, is_demo=False):
@@ -93,7 +93,7 @@ def fetch_user_repos(username, token=None, is_demo=False):
         response.raise_for_status()
         return response.json()
     except requests.RequestException as e:
-        print(f"⚠️ Warning: Could not fetch repositories ({e})")
+        print(f" Warning: Could not fetch repositories ({e})")
         return []
 
 def analyze_repos(repos):
@@ -136,25 +136,25 @@ def analyze_repos(repos):
 def display_report(profile, analysis, is_demo=False):
     mode_tag = " [DEMO MODE]" if is_demo else ""
     print("\n" + "=" * 60)
-    print(f"🐙 GITHUB PROFILE ANALYZER: @{profile.get('login')}{mode_tag}")
+    print(f" GITHUB PROFILE ANALYZER: @{profile.get('login')}{mode_tag}")
     print("=" * 60)
     print(f"  Name             : {profile.get('name') or 'N/A'}")
     print(f"  Bio              : {profile.get('bio') or 'N/A'}")
     print(f"  Public Repos     : {profile.get('public_repos', 0)} (Original: {analysis['original_repos_count']})")
     print(f"  Followers        : {profile.get('followers', 0)} | Following: {profile.get('following', 0)}")
-    print(f"  Total Stars      : ⭐ {analysis['total_stars']} | Total Forks: 🍴 {analysis['total_forks']}")
+    print(f"  Total Stars      :  {analysis['total_stars']} | Total Forks: 🍴 {analysis['total_forks']}")
 
-    print("\n💻 Top Languages (Original Repos):")
+    print("\n Top Languages (Original Repos):")
     if analysis["languages"]:
         for lang, count in list(analysis["languages"].items())[:5]:
             print(f"   - {lang}: {count} repos")
     else:
         print("   - No language data available")
 
-    print("\n🌟 Top Starred Original Repositories:")
+    print("\n Top Starred Original Repositories:")
     if analysis["top_starred_repos"]:
         for idx, r in enumerate(analysis["top_starred_repos"], start=1):
-            print(f"   {idx}. {r['name']} ({r['language']}) — ⭐ {r['stars']}")
+            print(f"   {idx}. {r['name']} ({r['language']}) —  {r['stars']}")
     else:
         print("   - No repositories found")
 
@@ -169,7 +169,7 @@ def main():
 
     args = parser.parse_args()
 
-    print(f"🔍 Fetching GitHub data for '{args.username}'...")
+    print(f" Fetching GitHub data for '{args.username}'...")
     profile, is_demo = fetch_user_profile(args.username, token=args.token, allow_demo=not args.no_demo)
     repos = fetch_user_repos(args.username, token=args.token, is_demo=is_demo)
     analysis = analyze_repos(repos)
@@ -187,7 +187,7 @@ def main():
         }
         with open(args.output, "w", encoding="utf-8") as f:
             json.dump(report_data, f, indent=4, ensure_ascii=False)
-        print(f"💾 Analysis report saved to: {args.output}")
+        print(f" Analysis report saved to: {args.output}")
 
 if __name__ == "__main__":
     main()
