@@ -1,0 +1,43 @@
+{
+    "username": "octocat",
+    "name": "The Octocat",
+    "public_repos": 8,
+    "followers": 15000,
+    "demo_mode": true,
+    "analysis": {
+        "original_repos_count": 3,
+        "total_stars": 15720,
+        "total_forks": 55010,
+        "languages": {
+            "HTML": 1,
+            "Python": 1,
+            "JavaScript": 1
+        },
+        "top_starred_repos": [
+            {
+                "name": "Spoon-Knife",
+                "language": "HTML",
+                "stars": 12500,
+                "forks": 53000,
+                "url": "https://github.com/octocat/Spoon-Knife",
+                "updated_at": "2025-01-10T12:00:00Z"
+            },
+            {
+                "name": "Hello-World",
+                "language": "Python",
+                "stars": 2800,
+                "forks": 1900,
+                "url": "https://github.com/octocat/Hello-World",
+                "updated_at": "2025-02-01T10:30:00Z"
+            },
+            {
+                "name": "boysenberry-repo-1",
+                "language": "JavaScript",
+                "stars": 420,
+                "forks": 110,
+                "url": "https://github.com/octocat/boysenberry-repo-1",
+                "updated_at": "2024-11-20T08:15:00Z"
+            }
+        ]
+    }
+}
