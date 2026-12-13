@@ -42,7 +42,7 @@ def fetch_page_data(url):
 
 def scrape_concurrently(urls, max_workers=5):
     results = []
-    print(f"🚀 Scraping {len(urls)} URLs concurrently using {max_workers} threads...\n")
+    print(f" Scraping {len(urls)} URLs concurrently using {max_workers} threads...\n")
     overall_start = time.time()
 
     with ThreadPoolExecutor(max_workers=max_workers) as executor:
@@ -51,11 +51,11 @@ def scrape_concurrently(urls, max_workers=5):
         for future in as_completed(future_to_url):
             data = future.result()
             results.append(data)
-            status_icon = "✓" if data["status"] == "Success" else "❌"
+            status_icon = "✓" if data["status"] == "Success" else "No Success"
             print(f"{status_icon} [{data['time_taken_sec']}s] {data['url']} -> {data['title']}")
 
     total_time = round(time.time() - overall_start, 2)
-    print(f"\n⏱️ Total Execution Time: {total_time} seconds")
+    print(f"\n Total Execution Time: {total_time} seconds")
     return results
 
 def main():
@@ -79,7 +79,7 @@ def main():
     with open(args.output, "w", encoding="utf-8") as f:
         json.dump(scraped_results, f, indent=4, ensure_ascii=False)
     
-    print(f"💾 Detailed report saved to: {args.output}")
+    print(f" Detailed report saved to: {args.output}")
 
 if __name__ == "__main__":
     main()
